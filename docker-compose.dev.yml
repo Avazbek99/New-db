@@ -1,0 +1,102 @@
+# ═══════════════════════════════════════════════════════════
+# D.B.Agro — Development Docker Compose (Infrastructure Only)
+# ═══════════════════════════════════════════════════════════
+# Usage:
+#   docker compose -f docker-compose.dev.yml up -d
+#
+# This starts ONLY infrastructure services.
+# Backend and frontend run locally with `pnpm dev`.
+# ═══════════════════════════════════════════════════════════
+
+name: dbagro-dev
+
+services:
+  postgres:
+    image: timescale/timescaledb-ha:pg15-latest
+    container_name: dbagro-dev-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dbagro
+      POSTGRES_PASSWORD: dbagro_secret
+      POSTGRES_DB: dbagro
+      TIMESCALEDB_TELEMETRY: "off"
+    ports:
+      - "5432:5432"
+    volumes:
+      - dev_postgres_data:/home/postgres/pgdata/data
+      - ./infrastructure/docker/postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dbagro -d dbagro"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  redis:
+    image: redis:7-alpine
+    container_name: dbagro-dev-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    ports:
+      - "6379:6379"
+    volumes:
+      - dev_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  emqx:
+    image: emqx/emqx:5.5
+    container_name: dbagro-dev-emqx
+    restart: unless-stopped
+    environment:
+      EMQX_NAME: dbagro-dev
+      EMQX_HOST: 127.0.0.1
+      EMQX_DASHBOARD__DEFAULT_USERNAME: admin
+      EMQX_DASHBOARD__DEFAULT_PASSWORD: public
+      EMQX_ALLOW_ANONYMOUS: "true"
+    ports:
+      - "1883:1883"
+      - "8083:8083"
+      - "18083:18083"
+    volumes:
+      - dev_emqx_data:/opt/emqx/data
+
+  minio:
+    image: minio/minio:latest
+    container_name: dbagro-dev-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minio_access_key
+      MINIO_ROOT_PASSWORD: minio_secret_key
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - dev_minio_data:/data
+
+  # ─── MinIO bucket initialization ───
+  minio-init:
+    image: minio/mc:latest
+    container_name: dbagro-dev-minio-init
+    depends_on:
+      - minio
+    entrypoint: >
+      /bin/sh -c "
+      sleep 5;
+      mc alias set local http://minio:9000 minio_access_key minio_secret_key;
+      mc mb local/dbagro-files --ignore-existing;
+      mc mb local/dbagro-reports --ignore-existing;
+      mc anonymous set download local/dbagro-files;
+      echo 'MinIO buckets created successfully';
+      exit 0;
+      "
+
+volumes:
+  dev_postgres_data:
+  dev_redis_data:
+  dev_emqx_data:
+  dev_minio_data:

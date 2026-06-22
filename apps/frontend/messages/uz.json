@@ -1,0 +1,125 @@
+{
+  "common": {
+    "appName": "D.B.Agro",
+    "loading": "Yuklanmoqda...",
+    "save": "Saqlash",
+    "cancel": "Bekor qilish",
+    "delete": "O'chirish",
+    "edit": "Tahrirlash",
+    "create": "Yaratish",
+    "search": "Qidirish",
+    "filter": "Filtrlash",
+    "export": "Eksport",
+    "back": "Orqaga",
+    "next": "Keyingi",
+    "previous": "Oldingi",
+    "confirm": "Tasdiqlash",
+    "close": "Yopish",
+    "actions": "Harakatlar",
+    "status": "Holat",
+    "noData": "Ma'lumot topilmadi",
+    "error": "Xatolik yuz berdi",
+    "success": "Muvaffaqiyatli"
+  },
+  "auth": {
+    "login": "Kirish",
+    "register": "Ro'yxatdan o'tish",
+    "logout": "Chiqish",
+    "email": "Elektron pochta",
+    "password": "Parol",
+    "confirmPassword": "Parolni tasdiqlang",
+    "firstName": "Ism",
+    "lastName": "Familiya",
+    "middleName": "Otasining ismi",
+    "phone": "Telefon",
+    "forgotPassword": "Parolni unutdingizmi?",
+    "resetPassword": "Parolni tiklash",
+    "changePassword": "Parolni o'zgartirish",
+    "rememberMe": "Meni eslab qol",
+    "loginTitle": "Hisobingizga kiring",
+    "loginDescription": "Qishloq xo'jaligi monitoring tizimiga kirish",
+    "registerTitle": "Yangi hisob yaratish",
+    "registerDescription": "D.B.Agro platformasiga ro'yxatdan o'ting",
+    "invalidCredentials": "Noto'g'ri email yoki parol",
+    "accountLocked": "Hisob vaqtincha bloklangan"
+  },
+  "nav": {
+    "dashboard": "Boshqaruv paneli",
+    "devices": "Qurilmalar",
+    "farms": "Fermer xo'jaliklari",
+    "fields": "Dalalar",
+    "sensors": "Sensorlar",
+    "alerts": "Ogohlantirishlar",
+    "recommendations": "Tavsiyalar",
+    "reports": "Hisobotlar",
+    "map": "Xarita",
+    "weather": "Ob-havo",
+    "irrigation": "Sug'orish",
+    "users": "Foydalanuvchilar",
+    "regions": "Viloyatlar",
+    "settings": "Sozlamalar",
+    "audit": "Audit jurnali"
+  },
+  "dashboard": {
+    "title": "Boshqaruv paneli",
+    "totalDevices": "Jami qurilmalar",
+    "activeDevices": "Faol qurilmalar",
+    "offlineDevices": "Offlayn qurilmalar",
+    "totalFarms": "Jami fermer xo'jaliklari",
+    "activeAlerts": "Faol ogohlantirishlar",
+    "criticalAlerts": "Kritik ogohlantirishlar",
+    "avgSoilMoisture": "O'rtacha tuproq namligi",
+    "avgTemperature": "O'rtacha harorat",
+    "recentAlerts": "So'nggi ogohlantirishlar",
+    "deviceStatus": "Qurilmalar holati",
+    "sensorTrends": "Sensor tendensiyalari"
+  },
+  "devices": {
+    "title": "IoT qurilmalar",
+    "addDevice": "Qurilma qo'shish",
+    "deviceId": "Qurilma ID",
+    "deviceName": "Qurilma nomi",
+    "deviceType": "Qurilma turi",
+    "protocol": "Protokol",
+    "firmware": "Firmware versiyasi",
+    "battery": "Batareya",
+    "signal": "Signal sifati",
+    "lastSeen": "Oxirgi aloqa",
+    "status": {
+      "active": "Faol",
+      "offline": "Offlayn",
+      "pending": "Kutilmoqda",
+      "maintenance": "Texnik xizmat"
+    }
+  },
+  "alerts": {
+    "title": "Ogohlantirishlar",
+    "priority": {
+      "low": "Past",
+      "medium": "O'rta",
+      "high": "Yuqori",
+      "critical": "Kritik"
+    },
+    "status": {
+      "open": "Ochiq",
+      "acknowledged": "Qabul qilingan",
+      "resolved": "Hal qilingan"
+    },
+    "acknowledge": "Qabul qilish",
+    "resolve": "Hal qilish"
+  },
+  "farms": {
+    "title": "Fermer xo'jaliklari",
+    "addFarm": "Xo'jalik qo'shish",
+    "farmName": "Xo'jalik nomi",
+    "area": "Maydon (ga)",
+    "cropType": "Ekin turi",
+    "waterSource": "Suv manbai",
+    "owner": "Egasi"
+  },
+  "regions": {
+    "title": "Viloyatlar va tumanlar",
+    "region": "Viloyat",
+    "district": "Tuman"
+  }
+}

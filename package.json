@@ -1,0 +1,29 @@
+{
+  "name": "dbagro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "D.B.Agro - IoT Agricultural Monitoring Platform",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "db:generate": "pnpm --filter @dbagro/database generate",
+    "db:migrate": "pnpm --filter @dbagro/database migrate:dev",
+    "db:push": "pnpm --filter @dbagro/database push",
+    "db:seed": "pnpm --filter @dbagro/database seed",
+    "db:studio": "pnpm --filter @dbagro/database studio",
+    "clean": "turbo run clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "prettier": "^3.2.0",
+    "turbo": "^2.0.0",
+    "typescript": "^5.4.0"
+  },
+  "packageManager": "pnpm@9.1.0",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  }
+}

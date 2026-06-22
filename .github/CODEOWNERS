@@ -1,0 +1,26 @@
+# D.B.Agro Code Owners
+# These users will be requested for review when PRs touch their owned files.
+
+# Global
+* @dbagro/core-team
+
+# Infrastructure & DevOps
+/infrastructure/ @dbagro/devops
+/docker-compose*.yml @dbagro/devops
+/.github/workflows/ @dbagro/devops
+
+# Database
+/packages/database/ @dbagro/backend-team
+
+# Backend
+/apps/backend/ @dbagro/backend-team
+
+# Frontend
+/apps/frontend/ @dbagro/frontend-team
+
+# Shared packages
+/packages/shared/ @dbagro/core-team
+
+# Security-sensitive files
+/apps/backend/src/modules/auth/ @dbagro/security
+/apps/backend/src/common/guards/ @dbagro/security

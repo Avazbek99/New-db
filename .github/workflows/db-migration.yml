@@ -1,0 +1,63 @@
+name: Database Migration Check
+
+on:
+  pull_request:
+    paths:
+      - "packages/database/prisma/**"
+
+jobs:
+  migration-check:
+    name: Validate Prisma Migration
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: timescale/timescaledb-ha:pg15-latest
+        env:
+          POSTGRES_USER: dbagro_test
+          POSTGRES_PASSWORD: test_secret
+          POSTGRES_DB: dbagro_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U dbagro_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v3
+        with:
+          version: "9.1.0"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check for pending migrations
+        run: |
+          pnpm --filter @dbagro/database exec prisma migrate diff \
+            --from-schema-datamodel prisma/schema.prisma \
+            --to-migrations prisma/migrations \
+            --shadow-database-url "postgresql://dbagro_test:test_secret@localhost:5432/dbagro_test" \
+            --exit-code
+        env:
+          DATABASE_URL: postgresql://dbagro_test:test_secret@localhost:5432/dbagro_test
+
+      - name: Dry run migration
+        run: pnpm --filter @dbagro/database migrate:deploy
+        env:
+          DATABASE_URL: postgresql://dbagro_test:test_secret@localhost:5432/dbagro_test
+
+      - name: Run seed (validate)
+        run: pnpm --filter @dbagro/database seed
+        env:
+          DATABASE_URL: postgresql://dbagro_test:test_secret@localhost:5432/dbagro_test
+          SUPER_ADMIN_EMAIL: test@dbagro.uz
+          SUPER_ADMIN_PASSWORD: Test@Admin123!

@@ -1,0 +1,125 @@
+{
+  "common": {
+    "appName": "D.B.Agro",
+    "loading": "Загрузка...",
+    "save": "Сохранить",
+    "cancel": "Отмена",
+    "delete": "Удалить",
+    "edit": "Редактировать",
+    "create": "Создать",
+    "search": "Поиск",
+    "filter": "Фильтр",
+    "export": "Экспорт",
+    "back": "Назад",
+    "next": "Далее",
+    "previous": "Назад",
+    "confirm": "Подтвердить",
+    "close": "Закрыть",
+    "actions": "Действия",
+    "status": "Статус",
+    "noData": "Данные не найдены",
+    "error": "Произошла ошибка",
+    "success": "Успешно"
+  },
+  "auth": {
+    "login": "Войти",
+    "register": "Регистрация",
+    "logout": "Выйти",
+    "email": "Электронная почта",
+    "password": "Пароль",
+    "confirmPassword": "Подтвердите пароль",
+    "firstName": "Имя",
+    "lastName": "Фамилия",
+    "middleName": "Отчество",
+    "phone": "Телефон",
+    "forgotPassword": "Забыли пароль?",
+    "resetPassword": "Сбросить пароль",
+    "changePassword": "Изменить пароль",
+    "rememberMe": "Запомнить меня",
+    "loginTitle": "Войдите в аккаунт",
+    "loginDescription": "Доступ к системе мониторинга сельского хозяйства",
+    "registerTitle": "Создать аккаунт",
+    "registerDescription": "Зарегистрируйтесь на платформе D.B.Agro",
+    "invalidCredentials": "Неверный email или пароль",
+    "accountLocked": "Аккаунт временно заблокирован"
+  },
+  "nav": {
+    "dashboard": "Панель управления",
+    "devices": "Устройства",
+    "farms": "Фермерские хозяйства",
+    "fields": "Поля",
+    "sensors": "Датчики",
+    "alerts": "Оповещения",
+    "recommendations": "Рекомендации",
+    "reports": "Отчёты",
+    "map": "Карта",
+    "weather": "Погода",
+    "irrigation": "Орошение",
+    "users": "Пользователи",
+    "regions": "Регионы",
+    "settings": "Настройки",
+    "audit": "Журнал аудита"
+  },
+  "dashboard": {
+    "title": "Панель управления",
+    "totalDevices": "Всего устройств",
+    "activeDevices": "Активные устройства",
+    "offlineDevices": "Оффлайн устройства",
+    "totalFarms": "Всего хозяйств",
+    "activeAlerts": "Активные оповещения",
+    "criticalAlerts": "Критические оповещения",
+    "avgSoilMoisture": "Средняя влажность почвы",
+    "avgTemperature": "Средняя температура",
+    "recentAlerts": "Последние оповещения",
+    "deviceStatus": "Статус устройств",
+    "sensorTrends": "Тренды датчиков"
+  },
+  "devices": {
+    "title": "IoT устройства",
+    "addDevice": "Добавить устройство",
+    "deviceId": "ID устройства",
+    "deviceName": "Название устройства",
+    "deviceType": "Тип устройства",
+    "protocol": "Протокол",
+    "firmware": "Версия прошивки",
+    "battery": "Батарея",
+    "signal": "Качество сигнала",
+    "lastSeen": "Последняя связь",
+    "status": {
+      "active": "Активно",
+      "offline": "Оффлайн",
+      "pending": "Ожидание",
+      "maintenance": "Обслуживание"
+    }
+  },
+  "alerts": {
+    "title": "Оповещения",
+    "priority": {
+      "low": "Низкий",
+      "medium": "Средний",
+      "high": "Высокий",
+      "critical": "Критический"
+    },
+    "status": {
+      "open": "Открыто",
+      "acknowledged": "Принято",
+      "resolved": "Решено"
+    },
+    "acknowledge": "Принять",
+    "resolve": "Решить"
+  },
+  "farms": {
+    "title": "Фермерские хозяйства",
+    "addFarm": "Добавить хозяйство",
+    "farmName": "Название хозяйства",
+    "area": "Площадь (га)",
+    "cropType": "Тип культуры",
+    "waterSource": "Источник воды",
+    "owner": "Владелец"
+  },
+  "regions": {
+    "title": "Регионы и районы",
+    "region": "Регион",
+    "district": "Район"
+  }
+}

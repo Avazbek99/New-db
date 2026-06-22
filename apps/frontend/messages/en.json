@@ -1,0 +1,125 @@
+{
+  "common": {
+    "appName": "D.B.Agro",
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "search": "Search",
+    "filter": "Filter",
+    "export": "Export",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "confirm": "Confirm",
+    "close": "Close",
+    "actions": "Actions",
+    "status": "Status",
+    "noData": "No data found",
+    "error": "An error occurred",
+    "success": "Success"
+  },
+  "auth": {
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "middleName": "Middle Name",
+    "phone": "Phone",
+    "forgotPassword": "Forgot password?",
+    "resetPassword": "Reset Password",
+    "changePassword": "Change Password",
+    "rememberMe": "Remember me",
+    "loginTitle": "Sign in to your account",
+    "loginDescription": "Access the agricultural monitoring system",
+    "registerTitle": "Create a new account",
+    "registerDescription": "Register on the D.B.Agro platform",
+    "invalidCredentials": "Invalid email or password",
+    "accountLocked": "Account is temporarily locked"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "devices": "Devices",
+    "farms": "Farms",
+    "fields": "Fields",
+    "sensors": "Sensors",
+    "alerts": "Alerts",
+    "recommendations": "Recommendations",
+    "reports": "Reports",
+    "map": "Map",
+    "weather": "Weather",
+    "irrigation": "Irrigation",
+    "users": "Users",
+    "regions": "Regions",
+    "settings": "Settings",
+    "audit": "Audit Log"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "totalDevices": "Total Devices",
+    "activeDevices": "Active Devices",
+    "offlineDevices": "Offline Devices",
+    "totalFarms": "Total Farms",
+    "activeAlerts": "Active Alerts",
+    "criticalAlerts": "Critical Alerts",
+    "avgSoilMoisture": "Avg Soil Moisture",
+    "avgTemperature": "Avg Temperature",
+    "recentAlerts": "Recent Alerts",
+    "deviceStatus": "Device Status",
+    "sensorTrends": "Sensor Trends"
+  },
+  "devices": {
+    "title": "IoT Devices",
+    "addDevice": "Add Device",
+    "deviceId": "Device ID",
+    "deviceName": "Device Name",
+    "deviceType": "Device Type",
+    "protocol": "Protocol",
+    "firmware": "Firmware Version",
+    "battery": "Battery",
+    "signal": "Signal Quality",
+    "lastSeen": "Last Seen",
+    "status": {
+      "active": "Active",
+      "offline": "Offline",
+      "pending": "Pending",
+      "maintenance": "Maintenance"
+    }
+  },
+  "alerts": {
+    "title": "Alerts",
+    "priority": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "critical": "Critical"
+    },
+    "status": {
+      "open": "Open",
+      "acknowledged": "Acknowledged",
+      "resolved": "Resolved"
+    },
+    "acknowledge": "Acknowledge",
+    "resolve": "Resolve"
+  },
+  "farms": {
+    "title": "Farms",
+    "addFarm": "Add Farm",
+    "farmName": "Farm Name",
+    "area": "Area (ha)",
+    "cropType": "Crop Type",
+    "waterSource": "Water Source",
+    "owner": "Owner"
+  },
+  "regions": {
+    "title": "Regions & Districts",
+    "region": "Region",
+    "district": "District"
+  }
+}
