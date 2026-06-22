@@ -1,5 +1,5 @@
 # ── Build Stage ──
-FROM node:20-alpine AS builder
+FROM node:26-alpine AS builder
 
 RUN apk add --no-cache libc6-compat
 RUN corepack enable && corepack prepare pnpm@9.1.0 --activate
@@ -30,7 +30,7 @@ RUN pnpm --filter @dbagro/database generate
 RUN pnpm --filter @dbagro/backend build
 
 # ── Production Stage ──
-FROM node:20-alpine AS runner
+FROM node:26-alpine AS runner
 
 RUN apk add --no-cache libc6-compat dumb-init
 RUN corepack enable && corepack prepare pnpm@9.1.0 --activate
